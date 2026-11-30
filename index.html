@@ -415,8 +415,7 @@
   }
   #contato .section-head h2{color:#fff;}
   #contato .section-head p{color:#ecdfe3;}
-  /* auto-fit: com um unico cartao ele fica centralizado, e ainda acomoda
-     dois lado a lado caso um segundo contato volte a ser listado. */
+  /* auto-fit: os cartoes ficam centralizados, dois por linha no desktop. */
   .contact-cards{
     display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,338px));
     justify-content:center; gap:24px; max-width:700px; margin:0 auto;
@@ -787,9 +786,19 @@
     </div>
     <div class="contact-cards reveal">
       <div class="contact-card">
-        <div class="name">CM Produções</div>
+        <div class="name">Atendimento CM Produções</div>
         <div class="num" data-wa-number>(21) 00000-0000</div>
         <a class="btn" data-wa-link href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+      <div class="contact-card">
+        <div class="name">Contato Milena</div>
+        <div class="num">(21) 96772-1139</div>
+        <a class="btn" href="https://wa.me/5521967721139?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20CM%20Produ%C3%A7%C3%B5es%20e%20gostaria%20de%20um%20or%C3%A7amento%20%F0%9F%98%8A" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+      <div class="contact-card">
+        <div class="name">Contato Camila</div>
+        <div class="num">(21) 96519-9151</div>
+        <a class="btn" href="https://wa.me/5521965199151?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20CM%20Produ%C3%A7%C3%B5es%20e%20gostaria%20de%20um%20or%C3%A7amento%20%F0%9F%98%8A" target="_blank" rel="noopener">Chamar no WhatsApp</a>
       </div>
       <div class="contact-card">
         <div class="name">E-mail</div>
@@ -812,7 +821,9 @@
 
 <div class="wa-float" id="waFloat">
   <div class="wa-options" id="waOptions">
-    <a data-wa-link href="#" target="_blank" rel="noopener"><span class="dot"></span>CM Produções <small>Online</small></a>
+    <a data-wa-link href="#" target="_blank" rel="noopener"><span class="dot"></span>Atendimento CM Produções <small>Online</small></a>
+    <a href="https://wa.me/5521967721139?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20CM%20Produ%C3%A7%C3%B5es%20e%20gostaria%20de%20um%20or%C3%A7amento%20%F0%9F%98%8A" target="_blank" rel="noopener"><span class="dot"></span>Milena <small>Online</small></a>
+    <a href="https://wa.me/5521965199151?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20CM%20Produ%C3%A7%C3%B5es%20e%20gostaria%20de%20um%20or%C3%A7amento%20%F0%9F%98%8A" target="_blank" rel="noopener"><span class="dot"></span>Camila <small>Online</small></a>
   </div>
   <button class="wa-btn" id="waBtn" aria-label="Falar no WhatsApp" aria-expanded="false">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C4.4 9.6 9.6 4.4 16 4.4S27.6 9.6 27.6 15 22.4 24.8 16 24.8zm6.5-8.3c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.2-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.2-2-2.5-.2-.4 0-.5.2-.7.2-.2.4-.4.5-.6.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 2.8 0 1.7 1.2 3.3 1.4 3.5.2.2 2.5 3.8 6 5.3.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.8 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.2-.3-.3-.7-.4z"/></svg>
@@ -1121,11 +1132,10 @@
       waBtn.classList.toggle('is-open', open);
       waBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
-    // com o seletor de motivo ativo, o botao vai direto ao ponto:
-    // o mini-menu seria um clique a mais para o mesmo destino
+    // o botao abre o mini-menu com todos os contatos (Atendimento, Milena, Camila).
+    // "Atendimento" abre o seletor de assunto; Milena e Camila vao direto ao WhatsApp
     waBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (abrirMotivosWA) { setWa(false); abrirMotivosWA(); return; }
       setWa(!waOptions.classList.contains('open'));
     });
     document.addEventListener('click', (e) => { if (!waFloat.contains(e.target)) setWa(false); });
