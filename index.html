@@ -1137,6 +1137,24 @@ pointer-events:auto;
     });
   })();
 
+  /* E-mail: no celular o mailto abre o app de e-mail. No computador, sem programa
+     de e-mail configurado, o mailto nao faz nada: ai abrimos o Gmail no navegador. */
+  (() => {
+    const movel = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if (movel) return;
+    document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        const u = new URL(a.href);
+        const para = decodeURIComponent(u.pathname);
+        const assunto = u.searchParams.get('subject') || '';
+        e.preventDefault();
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(para) +
+          (assunto ? '&su=' + encodeURIComponent(assunto) : ''), '_blank', 'noopener');
+      });
+    });
+  })();
+
   // Botao flutuante: abre o cartao de contato antes de sair para o WhatsApp
   const waBtn = document.getElementById('waBtn');
   const waOptions = document.getElementById('waOptions');
