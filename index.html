@@ -515,7 +515,9 @@
   }
 
   /* WHATSAPP FLUTUANTE */
-  .wa-float{position:fixed; right:22px; bottom:22px; z-index:200; display:flex; flex-direction:column; align-items:flex-end; gap:12px;}
+  .wa-float{position:fixed; right:22px; bottom:22px; z-index:200; display:flex; flex-direction:column; align-items:flex-end; gap:12px; pointer-events:none;}
+/* o container ocupa a area do mini-menu mesmo fechado (invisivel): sem isto ele
+   bloqueia os cliques do rodape. So o botao e o menu aberto recebem clique. */
   .wa-options{display:flex; flex-direction:column; gap:10px; opacity:0; transform:translateY(10px) scale(.96); pointer-events:none; transition:opacity .25s ease, transform .25s ease;}
   .wa-options.open{opacity:1; transform:translateY(0) scale(1); pointer-events:auto;}
   .wa-options a{
@@ -544,6 +546,7 @@
   .wa-options a[aria-disabled="true"]{cursor:default;}
   .wa-options a[aria-disabled="true"]:hover{transform:none;}
   .wa-btn{
+pointer-events:auto;
     width:60px; height:60px; border-radius:50%; border:none; cursor:pointer;
     background:#25D366; box-shadow:0 10px 30px rgba(37,211,102,.45);
     display:flex; align-items:center; justify-content:center; transition:transform .25s, box-shadow .25s;
